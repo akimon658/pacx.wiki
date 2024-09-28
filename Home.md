@@ -18,4 +18,4 @@ return {
 }
 ```
 
-`info`, `install`, `upgrade` and `uninstall` can receive a package name as a string argument.
+`info`, `install`, `upgrade`, `uninstall` and `why` can receive a package name as a string argument.
