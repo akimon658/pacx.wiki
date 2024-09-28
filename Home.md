@@ -1,3 +1,17 @@
+## Available commands
+
+|Name (aliases)|Description|
+|-|-|
+|`completion`|Generate the autocompletion script for the specified shell|
+|`help`|Help about any command|
+|`info`|Show information about packages|
+|`install` (`add`, `i`)|Install packages|
+|`list` (`ls`)|List packages|
+|`outdated`|Show outdated packages|
+|`uninstall` (`delete`, `remove`, `rm`)|Uninstall packages|
+|`upgrade`|Upgrade packages|
+|`why`|Show why a package is installed|
+
 ## Configuration files
 
 Configuration files should be placed in `$XDG_CONFIG_DIR/pacx`.
