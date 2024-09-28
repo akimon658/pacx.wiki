@@ -49,22 +49,40 @@ local function info(pkg)
   os.execute("brew info " .. pkg)
 end
 
-local function list()
-  os.execute "brew list"
+---@param pkg string
+local function install(pkg)
+  os.execute("brew install " .. pkg)
 end
 
-local function upgrade()
-  os.execute "brew upgrade"
+local function list()
+  os.execute "brew list"
 end
 
 local function outdated()
   os.execute "brew outdated"
 end
 
+---@param pkg string
+local function uninstall(pkg)
+  os.execute("brew uninstall " .. pkg)
+end
+
+local function upgrade()
+  os.execute "brew upgrade"
+end
+
+---@param pkg string
+local function why(pkg)
+  os.execute("brew uses --installed " .. pkg)
+end
+
 return {
   info = info,
+  install = install,
   list = list,
-  upgrade = upgrade,
   outdated = outdated,
+  uninstall = uninstall,
+  upgrade = upgrade,
+  why = why,
 }
 ```
