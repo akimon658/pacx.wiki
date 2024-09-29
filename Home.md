@@ -12,6 +12,8 @@
 |`upgrade`|Upgrade packages|
 |`why`|Show why a package is installed|
 
+If you need more commands or aliases, feel free to open an issue!
+
 ## Configuration files
 
 Configuration files should be placed in `$XDG_CONFIG_DIR/pacx`.
