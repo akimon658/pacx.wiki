@@ -1,19 +1,3 @@
-## Available commands
-
-|Name (aliases)|Description|
-|-|-|
-|`completion`|Generate the autocompletion script for the specified shell|
-|`help`|Help about any command|
-|`info`|Show information about packages|
-|`install` (`add`, `i`)|Install packages|
-|`list` (`ls`)|List packages|
-|`outdated`|Show outdated packages|
-|`uninstall` (`delete`, `remove`, `rm`)|Uninstall packages|
-|`upgrade`|Upgrade packages|
-|`why`|Show why a package is installed|
-
-If you need more commands or aliases, feel free to open an issue!
-
 ## Configuration files
 
 Configuration files should be placed in `$XDG_CONFIG_DIR/pacx`.
@@ -35,3 +19,19 @@ return {
 ```
 
 `info`, `install`, `upgrade`, `uninstall` and `why` can receive a package name as a string argument.
+
+## Available commands
+
+|Name (aliases)|Description|
+|-|-|
+|`completion`|Generate the autocompletion script for the specified shell|
+|`help`|Help about any command|
+|`info`|Show information about packages|
+|`install` (`add`, `i`)|Install packages|
+|`list` (`ls`)|List packages|
+|`outdated`|Show outdated packages|
+|`uninstall` (`delete`, `remove`, `rm`)|Uninstall packages|
+|`upgrade`|Upgrade packages|
+|`why`|Show why a package is installed|
+
+If you need more commands or aliases, feel free to open an issue!
