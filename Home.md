@@ -1,7 +1,7 @@
 ## Configuration files
 
-Configuration files should be placed in `$XDG_CONFIG_DIR/pacx`.
-If you haven't set `$XDG_CONFIG_DIR`, the default config directory of your OS will be used.
+Configuration files should be placed in `$XDG_CONFIG_HOME/pacx`.
+If you haven't set `$XDG_CONFIG_HOME`, the default config directory of your OS will be used.
 For more details about the config location, please see [adrg/xdg](https://github.com/adrg/xdg).
 
 Lua filename excluding extension will be used as executable name (e.g. brew.lua for `brew` command).
