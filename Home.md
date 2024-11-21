@@ -24,7 +24,6 @@ return {
 
 |Name (aliases)|Description|
 |-|-|
-|`completion`|Generate the autocompletion script for the specified shell|
 |`help`|Help about any command|
 |`info`|Show information about packages|
 |`install` (`add`, `i`)|Install packages|
