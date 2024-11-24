@@ -9,7 +9,7 @@ If you haven't set `$XDG_CONFIG_HOME`, the default config directory of your OS w
 |macOS|`~/Library/Application Support/pacx`|
 |Windows|`%APPDATA%\pacx (%USERPROFILE%\AppData\Roaming\pacx)`|
 
-Lua filename excluding extension will be used as executable name (e.g. brew.lua for `brew` command).
+Lua filename excluding extension will be used as a package manager name.
 In the file, you can set functions called by `pacx`'s corresponding subcommands like below.
 
 ```lua
@@ -22,6 +22,8 @@ return {
   end,
 }
 ```
+
+If you run `pacx install brew:foo`, function `install` in brew.lua will be executed.
 
 `info`, `install`, `upgrade`, `uninstall` and `why` can receive a package name as a string argument.
 
