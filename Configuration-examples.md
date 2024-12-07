@@ -116,7 +116,7 @@ return {
 }
 ```
 
-## Pacman
+## pacman
 
 ```lua
 ---@param pkg string
@@ -167,5 +167,29 @@ return {
   install = install,
   list = list,
   upgrade = upgrade,
+}
+```
+
+## pnpm
+
+```lua
+---@param pkg string
+local function install(pkg)
+  os.execute("pnpm add -g " .. pkg)
+end
+
+local function list()
+  os.execute "pnpm list -g"
+end
+
+---@param pkg string
+local function uninstall(pkg)
+  os.execute("pnpm remove -g " .. pkg)
+end
+
+return {
+  install = install,
+  list = list,
+  uninstall = uninstall,
 }
 ```
