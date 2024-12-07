@@ -1,4 +1,4 @@
-## Configuration files
+## Config location
 
 Configuration files should be placed in `$XDG_CONFIG_HOME/pacx`.
 If you haven't set `$XDG_CONFIG_HOME`, the default config directory of your OS will be used:
@@ -9,35 +9,78 @@ If you haven't set `$XDG_CONFIG_HOME`, the default config directory of your OS w
 |macOS|`~/Library/Application Support/pacx`|
 |Windows|`%APPDATA%\pacx (%USERPROFILE%\AppData\Roaming\pacx)`|
 
-Lua filename excluding extension will be used as a package manager name.
-In the file, you can set functions called by `pacx`'s corresponding subcommands like below.
+## Configuration files
+
+When you execute `pacx` command for the first time, it will create the default configuration file at `$XDG_CONFIG_HOME/pacx/pacx.lua`.
+In the file, you can define available subcommands and its aliases.
+Default configuration is:
 
 ```lua
 return {
+  subcommands = {
+    {
+      name = "info",
+      description = "Show information about packages",
+    },
+    {
+      name = "install",
+      description = "Install packages",
+      aliases = {
+        "add",
+        "i",
+      },
+    },
+    {
+      name = "list",
+      description = "List packages",
+      aliases = {
+        "ls",
+      },
+    },
+    {
+      name = "unistall",
+      description = "Uninstall packages",
+      aliases = {
+        "delete",
+        "remove",
+        "rm",
+      },
+    },
+    {
+      name = "upgradable",
+      description = "List upgradable packages",
+      aliases = {
+        "outdated",
+      },
+    },
+    {
+      name = "upgrade",
+      description = "Upgrade packages",
+    },
+    {
+      name = "why",
+      description = "Show why a package is installed",
+    },
+  },
+}
+```
+
+`name` field of each subcommand is used to determine the Lua function to call.
+
+Actual behavior of each subcommand can be defined in `$XDG_CONFIG_HOME/pacx/[package manager name].lua`.
+Imagine you have `$XDG_CONFIG_HOME/pacx/brew.lua` with following content:
+
+```lua
+return {
+  -- Each function can receive a package name as a string argument
   install = function(pkg)
     os.execute("brew install " .. pkg)
   end,
-  outdated = function()
+  -- A function doesn't have to take the argument, if not necessary
+  upgradable = function()
     os.execute "brew outdated"
   end,
 }
 ```
 
-If you run `pacx install brew:foo`, function `install` in brew.lua will be executed.
-
-`info`, `install`, `upgrade`, `uninstall` and `why` can receive a package name as a string argument.
-
-## Available commands
-
-|Name (aliases)|Description|
-|-|-|
-|`help`|Help about any command|
-|`info`|Show information about packages|
-|`install` (`add`, `i`)|Install packages|
-|`list` (`ls`)|List packages|
-|`outdated`|Show outdated packages|
-|`uninstall` (`delete`, `remove`, `rm`)|Uninstall packages|
-|`upgrade`|Upgrade packages|
-|`why`|Show why a package is installed|
-
-If you need more commands or aliases, feel free to open an issue!
+With this config, `brew install foo` will be executed if you run `pacx install brew:foo`, and `brew outdated` will be called as you run `pacx upgradable brew`.
