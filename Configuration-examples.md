@@ -58,13 +58,13 @@ local function list()
   os.execute "brew list"
 end
 
-local function outdated()
-  os.execute "brew outdated"
-end
-
 ---@param pkg string
 local function uninstall(pkg)
   os.execute("brew uninstall " .. pkg)
+end
+
+local function upgradable()
+  os.execute "brew outdated"
 end
 
 local function upgrade()
@@ -80,8 +80,8 @@ return {
   info = info,
   install = install,
   list = list,
-  outdated = outdated,
   uninstall = uninstall,
+  upgradable = upgradable,
   upgrade = upgrade,
   why = why,
 }
