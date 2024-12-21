@@ -9,7 +9,7 @@ If you haven't set `$XDG_CONFIG_HOME`, the default config directory of your OS w
 |macOS|`~/Library/Application Support/pacx`|
 |Windows|`%APPDATA%\pacx (%USERPROFILE%\AppData\Roaming\pacx)`|
 
-## Configuration files
+## Configuring subcommands
 
 When you execute `pacx` command for the first time, it will create the default configuration file at `$XDG_CONFIG_HOME/pacx/pacx.lua`.
 In the file, you can define available subcommands and its aliases.
@@ -84,3 +84,37 @@ return {
 ```
 
 With this config, `brew install foo` will be executed if you run `pacx install brew:foo`, and `brew outdated` will be called as you run `pacx upgradable brew`.
+
+## Command-line options
+
+### `--dry-run`
+
+Prints the function you defined without executing.
+
+```sh
+pacx install brew --dry-run
+```
+
+```lua
+  install = function(pkg)
+    os.execute("brew install " .. pkg)
+  end,
+```
+
+### Pass flags to package managers
+
+Pacx supports `--` to pass raw flags to package managers.
+
+```sh
+pacx install brew:docker -- --cask
+```
+
+To use this syntax, symply add the second argument in the config:
+
+```lua
+return {
+  install = function(pkg, flags)
+    os.execute(string.format("brew install %s %s", pkg, flags))
+  end,
+}
+```
